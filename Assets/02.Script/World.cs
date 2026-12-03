@@ -80,9 +80,19 @@ public class World
         return default;
     }
 
-    public bool IsSolvable()
+    public bool IsSolved()
     {
-        return false;
+        int cnt = boxPositions.Count;
+        boxPositions.Sort();
+        goalPositions.Sort();
+        for (int i = 0; i < cnt; i++)
+        {
+            if (boxPositions[i] != goalPositions[i])
+            {
+                return false;
+            }
+        }
+        return true;
     }
 
     public Property[,] CloneMap()
