@@ -11,7 +11,7 @@ public static class MapHasher
             {
                 builder.Append((char)((byte)map[i, j] + 'A'));
             }
-            builder.Append('/');
+            builder.Append('\n');
         }
         return builder.ToString()[..^1];
     }
@@ -21,7 +21,7 @@ public static class MapHasher
         width = height = -1;
         try
         {
-            string[] lines = hash.Split('/');
+            string[] lines = hash.Split('\n');
             int w = lines.Length;
             int h = lines[0].Length;
             for (int i = 0; i < w; i++)
