@@ -2,12 +2,12 @@ using UnityEngine;
 
 public static class MapHasher
 {
-    public static string MapToHash(Property[,] map, int width, int height)
+    public static string MapToHash(Property[,] map, int row, int column)
     {
         System.Text.StringBuilder builder = new();
-        for (int i = 0; i < width; i++)
+        for (int i = 0; i < row; i++)
         {
-            for (int j = 0; j < height; j++)
+            for (int j = 0; j < column; j++)
             {
                 builder.Append((char)((byte)map[i, j] + 'A'));
             }
@@ -16,29 +16,29 @@ public static class MapHasher
         return builder.ToString()[..^1];
     }
 
-    public static bool TryParseToMap(string hash, Property[,] res, out int width, out int height)
+    public static bool TryParseToMap(string hash, Property[,] res, out int row, out int column)
     {
-        width = height = -1;
+        row = column = -1;
         try
         {
             string[] lines = hash.Split('\n');
-            int w = lines.Length;
-            int h = lines[0].Length;
-            for (int i = 0; i < w; i++)
+            int r = lines.Length;
+            int c = lines[0].Length;
+            for (int i = 0; i < r; i++)
             {
-                if (lines[i].Length != h)
+                if (lines[i].Length != c)
                 {
                     return false;
                 }
 
-                for (int j = 0; j < h; j++)
+                for (int j = 0; j < c; j++)
                 {
                     res[i, j] = (Property)(byte)(lines[i][j] - 'A');
                 }
             }
 
-            width = w;
-            height = h;
+            row = r;
+            column = c;
             return true;
         }
         catch

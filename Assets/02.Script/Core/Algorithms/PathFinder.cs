@@ -66,7 +66,7 @@ public static class PathFinder
             foreach (var dir in Directions)
             {
                 var to = from + dir;
-                if ((uint)to.x >= world.Width || (uint)to.y >= world.Height ||
+                if ((uint)to.x >= world.Row || (uint)to.y >= world.Column ||
                     map[to.x, to.y] == Property.Wall ||
                     visitedState.Contains((to, boxKey)))
                 {
@@ -79,7 +79,7 @@ public static class PathFinder
                 if (newBoxPositions.Contains(to))
                 {
                     var back = to + dir;
-                    if ((uint)back.x >= world.Width || (uint)back.y >= world.Height ||
+                    if ((uint)back.x >= world.Row || (uint)back.y >= world.Column ||
                         newBoxPositions.Contains(back) || map[back.x, back.y] == Property.Wall)
                     {
                         continue;
