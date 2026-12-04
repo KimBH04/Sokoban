@@ -13,6 +13,26 @@ MonoBehaviour:
   m_Name: Map_5_Expert
   m_EditorClassIdentifier: 
   <Row>k__BackingField: 11
-  <Column>k__BackingField: 11
+  <Column>k__BackingField: 9
   <PlayerPosition>k__BackingField: {x: 6, y: 2}
-  <Map>k__BackingField: "BBBBBBBBBBB\nBAAABAAAAAB\nBACABAAEAAB\nBAAABBAAAAB\nBBAACAAAAAB\nBAAABAAEAAB\nBAAABACAAAB\nBAAABBAAAAB\nBAAABAAEAAB\nBAAAAAAAAAB\nBBBBBBBBBBB"
+  <Map>k__BackingField: 'BBBBBBBBB
+
+    BAAABAAAB
+
+    BACABAAEB
+
+    BAAABBAAB
+
+    BBAACAAAB
+
+    BAAABAAEB
+
+    BAAABACAB
+
+    BAAABBAAB
+
+    BAAABAAEB
+
+    BAAAAAAAB
+
+    BBBBBBBBB'
