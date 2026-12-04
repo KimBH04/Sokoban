@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using UnityEngine;
 
 public static class PathFinder
@@ -12,6 +13,11 @@ public static class PathFinder
         new( 0, -1),
     };
 
+    /**
+        상자 위치의 모든 상태를 체크하고 저장하기 때문에 굉장히 느립니다.
+        상자를 많이 두지 마세요.
+    */
+
     /// <summary>
     /// 맵의 해법을 BFS로 찾습니다.
     /// </summary>
@@ -22,13 +28,13 @@ public static class PathFinder
 
         var start = (world.PlayerPosition, new HashSet<Vector2Int>(world.BoxPositions));
 
-        var startState = (world.PlayerPosition, PositinosToString(start.Item2));
+        var startState = (world.PlayerPosition, PositinosToHash(start.Item2, world.Row));
 
         // 역탐색으로 찾는 경로
-        Dictionary<(Vector2Int, string), (Vector2Int, string)> previousPathes = new();
+        Dictionary<(Vector2Int, BigInteger), (Vector2Int, BigInteger)> previousPathes = new();
 
         // 플레이어 위치 뿐 아니라 상자 위치들도 저장
-        HashSet<(Vector2Int, string)> visitedState = new()
+        HashSet<(Vector2Int, BigInteger)> visitedState = new()
         {
             startState
         };
@@ -40,7 +46,7 @@ public static class PathFinder
         while (posQueue.Count > 0)
         {
             var (from, boxPositions) = posQueue.Dequeue();
-            var boxKey = PositinosToString(boxPositions);
+            var boxKey = PositinosToHash(boxPositions, world.Row);
             foreach (var goalPos in world.GoalPositions)
             {
                 if (!boxPositions.Contains(goalPos))
@@ -90,7 +96,7 @@ public static class PathFinder
                     newBoxPositions.Add(back);
                 }
 
-                var next = (to, PositinosToString(newBoxPositions));
+                var next = (to, PositinosToHash(newBoxPositions, world.Row));
                 if (visitedState.Add(next))
                 {
                     previousPathes.Add(next, (from, boxKey));
@@ -102,15 +108,18 @@ public static class PathFinder
         return null;
     }
 
-    private static string PositinosToString(IReadOnlyCollection<Vector2Int> positions)
+    private static BigInteger PositinosToHash(HashSet<Vector2Int> boxPositions, int row)
     {
-        return string.Join(
-            '|',
-            positions
-                .OrderBy(p => p.y)
-                .ThenBy(p => p.x)
-                .Select(p => $"{p.x},{p.y}")
-        );
+        BigInteger res = 0;
+        foreach (var bit in boxPositions
+            .OrderBy(p => p.x)
+            .ThenBy(p => p.y)
+            .Select(p => p.x * row + p.y))
+        {
+            res |= BigInteger.One << bit;
+        }
+
+        return res;
     }
 
     private static bool DeadlockBoxCheck(Property[,] map, int row, int column, Vector2Int boxPos)
