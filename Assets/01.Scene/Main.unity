@@ -794,8 +794,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "[W], [A], [S], [D], \uD654\uC0B4\uD45C: \uC774\uB3D9\n[Q]: \uD78C\uD2B8\n[E]:
-    \uC790\uB3D9 \uC815\uB9AC\n[R]: \uB9AC\uC14B"
+  m_text: "[W], [A], [S], [D], \uD654\uC0B4\uD45C: \uC774\uB3D9\n[Z]: \uC2E4\uD589
+    \uCDE8\uC18C\n[Q]: \uD78C\uD2B8\n[E]: \uC790\uB3D9 \uC815\uB9AC\n[R]: \uB9AC\uC14B"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3ed14dcf16ef3bd4fb7810449ad69ae7, type: 2}
   m_sharedMaterial: {fileID: -6687613309198307686, guid: 3ed14dcf16ef3bd4fb7810449ad69ae7, type: 2}
