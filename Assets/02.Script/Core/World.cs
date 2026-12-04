@@ -98,7 +98,10 @@ public class World
 
     public Vector2Int GetHint()
     {
-        return default;
+        var path = PathFinder.SolvePath(this);
+        if (path == null)
+            return new(-1, -1);
+        return path[0];
     }
 
     public bool IsSolved()

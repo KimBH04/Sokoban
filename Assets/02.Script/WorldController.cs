@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -75,5 +76,45 @@ public class WorldController : MonoBehaviour
             Data.PlayerPosition,
             (Property[,])cache.Clone()
         );
+    }
+
+    public void Hint(InputAction.CallbackContext context)
+    {
+        if (!context.started)
+            return;
+        
+        var v = world.GetHint();
+        if (v == new Vector2Int(-1, -1))
+            Debug.Log("해법 없음!");
+        else
+            Debug.Log(v - world.PlayerPosition);
+    }
+
+    public void AutoPlay(InputAction.CallbackContext context)
+    {
+        if (!context.started)
+            return;
+        
+        StartCoroutine(StartAutoPlay());
+    }
+
+    private IEnumerator StartAutoPlay()
+    {
+        var path = PathFinder.SolvePath(world);
+        if (path == null)
+        {
+            Debug.Log("해법 없음!");
+            yield break;
+        }
+
+        var wait100ms = new WaitForSeconds(0.1f);
+
+        int cnt = path.Count;
+        for (int i = 0; i < cnt; i++)
+        {
+            var to = path[i] - world.PlayerPosition;
+            world.TryMove(to);
+            yield return wait100ms;
+        }
     }
 }
