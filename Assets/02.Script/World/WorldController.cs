@@ -12,6 +12,8 @@ public class WorldController : MonoBehaviour
     private Property[,] cache;
     private Vector2Int moved;
 
+    private Coroutine coroutine;
+
     private void Start()
     {
         if (Data == null)
@@ -95,7 +97,7 @@ public class WorldController : MonoBehaviour
         if (!context.started)
             return;
         
-        StartCoroutine(StartAutoPlay());
+        coroutine ??= StartCoroutine(StartAutoPlay());
     }
 
     private IEnumerator StartAutoPlay()
@@ -104,7 +106,7 @@ public class WorldController : MonoBehaviour
         if (path == null)
         {
             Debug.Log("해법 없음!");
-            yield break;
+            goto End;
         }
 
         var wait100ms = new WaitForSeconds(0.1f);
@@ -116,5 +118,7 @@ public class WorldController : MonoBehaviour
             world.TryMove(to);
             yield return wait100ms;
         }
+    End:
+        coroutine = null;
     }
 }
