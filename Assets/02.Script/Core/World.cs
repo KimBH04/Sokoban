@@ -99,7 +99,7 @@ public class World
     public Vector2Int GetHint()
     {
         var path = PathFinder.SolvePath(this);
-        if (path == null)
+        if (path == null || path.Count == 0)
             return new(-1, -1);
         return path[0];
     }
