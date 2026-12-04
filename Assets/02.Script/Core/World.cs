@@ -65,17 +65,15 @@ public class World
                 }
                 map[back.x, back.y] ^= Property.Box;
                 map[to.x, to.y] ^= Property.Box;
-                PlayerPosition = to;
 
                 stack.PushState(PlayerPosition, boxPositions);
+                PlayerPosition = to;
                 boxPositions[boxPositions.IndexOf(to)] = back;
-
                 return true;
             
             default:
-                PlayerPosition = to;
-
                 stack.PushState(PlayerPosition, boxPositions);
+                PlayerPosition = to;
                 return true;
         }
     }
@@ -85,6 +83,14 @@ public class World
         if (stack.TryPopPrevious(out var p, out var b))
         {
             PlayerPosition = p;
+            int cnt = boxPositions.Count;
+            for (int i = 0; i < cnt; i++)
+            {
+                var pos = boxPositions[i];
+                map[pos.x, pos.y] ^= Property.Box;
+                map[b[i].x, b[i].y] ^= Property.Box;
+            }
+
             boxPositions.Clear();
             boxPositions.AddRange(b);
         }
