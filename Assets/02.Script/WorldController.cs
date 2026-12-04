@@ -30,6 +30,13 @@ public class WorldController : MonoBehaviour
         );
     }
 
+    public Property[,] GetMap(out int row, out int column)
+    {
+        row = world.Row;
+        column = world.Column;
+        return world.CloneMap();
+    }
+
     public void OnMove(InputAction.CallbackContext context)
     {
         if (world == null || !context.started)
