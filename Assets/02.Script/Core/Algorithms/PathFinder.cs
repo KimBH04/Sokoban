@@ -87,7 +87,7 @@ public static class PathFinder
                     var back = to + dir;
                     if ((uint)back.x >= world.Row || (uint)back.y >= world.Column ||
                         newBoxPositions.Contains(back) || map[back.x, back.y] == Property.Wall ||
-                        DeadlockBoxCheck(map, world.Row, world.Column, back))
+                        DeadlockBoxCheck(map, world.Row, world.Column, back))   // 더 이상 움직일 수 없는 상자 검사
                     {
                         continue;
                     }
@@ -97,7 +97,7 @@ public static class PathFinder
                 }
 
                 var next = (to, PositinosToHash(newBoxPositions, world.Row));
-                if (visitedState.Add(next))
+                if (visitedState.Add(next))     // 상태 방문 검사 후 추가
                 {
                     previousPathes.Add(next, (from, boxKey));
                     posQueue.Enqueue((to, newBoxPositions));
@@ -110,6 +110,8 @@ public static class PathFinder
 
     private static BigInteger PositinosToHash(HashSet<Vector2Int> boxPositions, int row)
     {
+        // 각 상자들의 위치를 비트 마스킹으로 저장
+        // 순열 중복을 피하기 위한 정렬 후 정수로 변환
         BigInteger res = 0;
         foreach (var bit in boxPositions
             .OrderBy(p => p.x)

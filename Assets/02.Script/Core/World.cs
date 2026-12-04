@@ -55,10 +55,8 @@ public class World
             case Property.Box:
             case Property.Organized:
                 var back = to + moveTo;
-                if ((uint)back.x >= Row ||
-                    (uint)back.y >= Column ||
-                    map[back.x, back.y] == Property.Box ||
-                    map[back.x, back.y] == Property.Wall
+                if ((uint)back.x >= Row || (uint)back.y >= Column ||
+                    map[back.x, back.y] == Property.Box || map[back.x, back.y] == Property.Wall
                 )
                 {
                     return false;
