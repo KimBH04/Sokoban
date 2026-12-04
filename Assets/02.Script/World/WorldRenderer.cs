@@ -136,6 +136,12 @@ public class WorldRenderer : MonoBehaviour
             pool[k].gameObject.SetActive(false);
     }
 
+    /// <summary>맵 좌표를 월드 좌표로 변환한다.</summary>
+    public Vector3 GridToWorld(Vector2Int pos)
+    {
+        return transform.TransformPoint(new Vector3(pos.x * cellSize, pos.y * cellSize, 0f) - offset);
+    }
+
     private void Put(ref int used, int i, int j, Sprite sprite, Color color, int order)
     {
         var sr = Acquire(used++);

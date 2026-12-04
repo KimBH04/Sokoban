@@ -13,6 +13,16 @@ public class WorldController : MonoBehaviour
     private Vector2Int moved;
 
     private Coroutine coroutine;
+    private Coroutine hintCoroutine;
+
+    private const int HintLength = 10;
+    private const float HintHoldSeconds = 1f;
+    // WorldRenderer 타일의 sortingOrder(최대 3)보다 크게 둔다.
+    private const int HintLineOrder = 10;
+
+    [Header("Hint")]
+    [SerializeField] private LineRenderer hintLine;
+    [SerializeField] private WorldRenderer worldRenderer;
 
     private void Start()
     {
@@ -85,11 +95,40 @@ public class WorldController : MonoBehaviour
         if (!context.started)
             return;
         
-        var v = world.GetHint();
-        if (v == new Vector2Int(-1, -1))
+        if (world == null || hintCoroutine != null)
+            return;
+
+        hintCoroutine = StartCoroutine(ShowHint());
+    }
+
+    private IEnumerator ShowHint()
+    {
+        var path = PathFinder.SolvePath(world);
+        if (path == null || path.Count == 0)
+        {
             Debug.Log("해법 없음!");
-        else
-            Debug.Log(v - world.PlayerPosition);
+            hintCoroutine = null;
+            yield break;
+        }
+
+        var wait100ms = new WaitForSeconds(0.1f);
+
+        hintLine.useWorldSpace = true;
+        hintLine.sortingOrder = HintLineOrder;
+        hintLine.positionCount = 1;
+        hintLine.SetPosition(0, worldRenderer.GridToWorld(world.PlayerPosition));
+
+        int cnt = Mathf.Min(HintLength, path.Count);
+        for (int i = 0; i < cnt; i++)
+        {
+            yield return wait100ms;
+            hintLine.positionCount = i + 2;
+            hintLine.SetPosition(i + 1, worldRenderer.GridToWorld(path[i]));
+        }
+
+        yield return new WaitForSeconds(HintHoldSeconds);
+        hintLine.positionCount = 0;
+        hintCoroutine = null;
     }
 
     public void AutoPlay(InputAction.CallbackContext context)
