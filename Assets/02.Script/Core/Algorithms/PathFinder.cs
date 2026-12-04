@@ -7,8 +7,8 @@ public static class PathFinder
     public static readonly IReadOnlyList<Vector2Int> Directions = new Vector2Int[]
     {
         new( 1,  0),
-        new(-1,  0),
         new( 0,  1),
+        new(-1,  0),
         new( 0, -1),
     };
 
@@ -80,7 +80,8 @@ public static class PathFinder
                 {
                     var back = to + dir;
                     if ((uint)back.x >= world.Row || (uint)back.y >= world.Column ||
-                        newBoxPositions.Contains(back) || map[back.x, back.y] == Property.Wall)
+                        newBoxPositions.Contains(back) || map[back.x, back.y] == Property.Wall ||
+                        DeadlockBoxCheck(map, world.Row, world.Column, back))
                     {
                         continue;
                     }
@@ -110,5 +111,22 @@ public static class PathFinder
                 .ThenBy(p => p.x)
                 .Select(p => $"{p.x},{p.y}")
         );
+    }
+
+    private static bool DeadlockBoxCheck(Property[,] map, int row, int column, Vector2Int boxPos)
+    {
+        if (map[boxPos.x, boxPos.y] == Property.Goal)
+            return false;
+
+        for (int i = 0; i < 4; i++)
+        {
+            var a = boxPos + Directions[i];
+            var b = boxPos + Directions[(i + 1) % 4];
+            if (((uint)a.x >= row || (uint)a.y >= column || map[a.x, a.y] == Property.Wall) &&
+                ((uint)b.x >= row || (uint)b.y >= column || map[b.x, b.y] == Property.Wall))
+                return true;
+        }
+
+        return false;
     }
 }
