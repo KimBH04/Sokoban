@@ -58,7 +58,7 @@ public static class PathFinder
             {
                 path.Add(fromState.from);
             }
-            path.Add(world.PlayerPosition);
+            // path.Add(world.PlayerPosition);
             path.Reverse();
             return path;
 
@@ -89,10 +89,12 @@ public static class PathFinder
                     newBoxPositions.Add(back);
                 }
 
-                posQueue.Enqueue((to, newBoxPositions));
                 var next = (to, PositinosToString(newBoxPositions));
-                previousPathes.Add(next, (from, boxKey));
-                visitedState.Add(next);
+                if (visitedState.Add(next))
+                {
+                    previousPathes.Add(next, (from, boxKey));
+                    posQueue.Enqueue((to, newBoxPositions));
+                }
             }
         }
 
