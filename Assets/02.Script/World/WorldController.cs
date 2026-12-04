@@ -71,7 +71,7 @@ public class WorldController : MonoBehaviour
 
     public void Undo(InputAction.CallbackContext context)
     {
-        if (!context.started)
+        if (coroutine != null || !context.started)
             return;
         
         world.Undo();
@@ -79,7 +79,7 @@ public class WorldController : MonoBehaviour
 
     public void ResetWorld(InputAction.CallbackContext context)
     {
-        if (!context.started)
+        if (coroutine != null || !context.started)
             return;
         
         world = new(
@@ -92,7 +92,7 @@ public class WorldController : MonoBehaviour
 
     public void Hint(InputAction.CallbackContext context)
     {
-        if (!context.started)
+        if (coroutine != null || !context.started)
             return;
         
         if (world == null || hintCoroutine != null)

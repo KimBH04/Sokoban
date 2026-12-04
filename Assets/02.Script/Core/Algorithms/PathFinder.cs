@@ -28,7 +28,7 @@ public static class PathFinder
 
         var start = (world.PlayerPosition, new HashSet<Vector2Int>(world.BoxPositions));
 
-        var startState = (world.PlayerPosition, PositinosToHash(start.Item2, world.Row));
+        var startState = (world.PlayerPosition, PositinosToHash(start.Item2, world.Column));
 
         // 역탐색으로 찾는 경로
         Dictionary<(Vector2Int, BigInteger), (Vector2Int, BigInteger)> previousPathes = new();
@@ -46,7 +46,7 @@ public static class PathFinder
         while (posQueue.Count > 0)
         {
             var (from, boxPositions) = posQueue.Dequeue();
-            var boxKey = PositinosToHash(boxPositions, world.Row);
+            var boxKey = PositinosToHash(boxPositions, world.Column);
             foreach (var goalPos in world.GoalPositions)
             {
                 if (!boxPositions.Contains(goalPos))
@@ -96,7 +96,7 @@ public static class PathFinder
                     newBoxPositions.Add(back);
                 }
 
-                var next = (to, PositinosToHash(newBoxPositions, world.Row));
+                var next = (to, PositinosToHash(newBoxPositions, world.Column));
                 if (visitedState.Add(next))     // 상태 방문 검사 후 추가
                 {
                     previousPathes.Add(next, (from, boxKey));
@@ -108,7 +108,7 @@ public static class PathFinder
         return null;
     }
 
-    private static BigInteger PositinosToHash(HashSet<Vector2Int> boxPositions, int row)
+    private static BigInteger PositinosToHash(HashSet<Vector2Int> boxPositions, int column)
     {
         // 각 상자들의 위치를 비트 마스킹으로 저장
         // 순열 중복을 피하기 위한 정렬 후 정수로 변환
@@ -116,7 +116,7 @@ public static class PathFinder
         foreach (var bit in boxPositions
             .OrderBy(p => p.x)
             .ThenBy(p => p.y)
-            .Select(p => p.x * row + p.y))
+            .Select(p => p.x * column + p.y))
         {
             res |= BigInteger.One << bit;
         }
@@ -126,7 +126,7 @@ public static class PathFinder
 
     private static bool DeadlockBoxCheck(Property[,] map, int row, int column, Vector2Int boxPos)
     {
-        if (map[boxPos.x, boxPos.y] == Property.Goal)
+        if ((map[boxPos.x, boxPos.y] & Property.Goal) != 0)
             return false;
 
         for (int i = 0; i < 4; i++)

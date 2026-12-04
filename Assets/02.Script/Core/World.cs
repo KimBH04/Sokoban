@@ -56,7 +56,7 @@ public class World
             case Property.Organized:
                 var back = to + moveTo;
                 if ((uint)back.x >= Row || (uint)back.y >= Column ||
-                    map[back.x, back.y] == Property.Box || map[back.x, back.y] == Property.Wall
+                    (map[back.x, back.y] & (Property.Box | Property.Wall)) != 0
                 )
                 {
                     return false;
@@ -100,21 +100,6 @@ public class World
         if (path == null || path.Count == 0)
             return new(-1, -1);
         return path[0];
-    }
-
-    public bool IsSolved()
-    {
-        int cnt = boxPositions.Count;
-        boxPositions.Sort();
-        goalPositions.Sort();
-        for (int i = 0; i < cnt; i++)
-        {
-            if (boxPositions[i] != goalPositions[i])
-            {
-                return false;
-            }
-        }
-        return true;
     }
 
     public Property[,] CloneMap()
